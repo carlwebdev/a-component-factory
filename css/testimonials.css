@@ -1,0 +1,169 @@
+/* ================================================
+   TESTIMONIAL COMPONENTS
+   ================================================ */
+
+.factory-testimonial {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    blockquote { margin: 0; }
+
+    .t-stars {
+        color: #f59e0b;
+        font-size: 1rem;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+        display: block;
+    }
+
+    .t-quote {
+        font-size: 1rem;
+        line-height: 1.75;
+        color: #374151;
+        font-style: italic;
+        margin: 0;
+    }
+
+    .t-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: white;
+        flex-shrink: 0;
+        background: #7c3aed;
+    }
+
+    .t-name {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .t-role {
+        font-size: 0.78rem;
+        color: #9ca3af;
+        margin-top: 2px;
+    }
+}
+
+
+/* ——— T1: Single centered hero quote ——— */
+
+.factory-testimonial.tst1 {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 2rem;
+
+    .t-stars { justify-content: center; display: flex; margin-bottom: 20px; }
+
+    .t-quote {
+        font-size: 1.15rem;
+        line-height: 1.8;
+        color: #1f2937;
+        margin-bottom: 28px;
+
+        &::before { content: '\201C'; }
+        &::after  { content: '\201D'; }
+    }
+
+    .t-author {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .t-author-info { text-align: left; }
+}
+
+
+/* ——— T2: Grid of 3 cards ——— */
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.factory-testimonial.tst2 {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .t-stars { margin-bottom: 0; }
+
+    .t-quote {
+        font-size: 0.875rem;
+        flex: 1;
+    }
+
+    .t-author {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-top: 16px;
+        border-top: 1px solid #f3f4f6;
+    }
+
+    &:nth-child(1) .t-avatar { background: #7c3aed; }
+    &:nth-child(2) .t-avatar { background: #0891b2; }
+    &:nth-child(3) .t-avatar { background: #059669; }
+}
+
+
+/* ——— T3: Side-by-side (2-up) with large avatar ——— */
+
+.testimonials-2up {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.factory-testimonial.tst3 {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    gap: 18px;
+
+    .t-avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 0.9rem;
+        flex-shrink: 0;
+        align-self: flex-start;
+    }
+
+    &:nth-child(1) .t-avatar { background: #7c3aed; }
+    &:nth-child(2) .t-avatar { background: #dc2626; }
+    &:nth-child(3) .t-avatar { background: #d97706; }
+    &:nth-child(4) .t-avatar { background: #059669; }
+
+    .t-content {
+        flex: 1;
+    }
+
+    .t-stars { margin-bottom: 10px; }
+
+    .t-quote {
+        font-size: 0.875rem;
+        margin-bottom: 14px;
+    }
+
+    .t-author {
+        display: flex;
+        flex-direction: column;
+    }
+}

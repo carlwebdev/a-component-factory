@@ -1,0 +1,142 @@
+/* ================================================
+   BREADCRUMB COMPONENTS
+   ================================================ */
+
+.factory-breadcrumb {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    ol {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    li {
+        display: flex;
+        align-items: center;
+    }
+
+    a {
+        text-decoration: none;
+        transition: color 0.15s, background 0.15s;
+    }
+
+
+    /* ——— BC1: Slash separator, minimal ——— */
+
+    &.bc1 {
+        ol { gap: 0; }
+
+        li + li::before {
+            content: '/';
+            color: #d1d5db;
+            padding: 0 4px;
+            font-size: 0.875rem;
+            user-select: none;
+        }
+
+        a {
+            color: #6b7280;
+            font-size: 0.875rem;
+            padding: 4px 6px;
+            border-radius: 5px;
+
+            &:hover {
+                color: #111827;
+                background: #f3f4f6;
+            }
+        }
+
+        li[aria-current="page"] {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #111827;
+            padding: 4px 6px;
+        }
+    }
+
+
+    /* ——— BC2: Chevron separator, styled ——— */
+
+    &.bc2 {
+        ol { gap: 0; }
+
+        li + li::before {
+            content: '›';
+            color: #d1d5db;
+            font-size: 1.1rem;
+            line-height: 1;
+            padding: 0 2px;
+            user-select: none;
+        }
+
+        a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #7c3aed;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 5px 8px;
+            border-radius: 6px;
+
+            .bc-icon {
+                font-size: 0.85rem;
+                opacity: 0.8;
+            }
+
+            &:hover {
+                background: #f5f3ff;
+                color: #6d28d9;
+            }
+        }
+
+        li[aria-current="page"] {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+            padding: 5px 8px;
+        }
+    }
+
+
+    /* ——— BC3: Pill / tag style with bg ——— */
+
+    &.bc3 {
+        background: #f8f9fa;
+        border: 1px solid #e5e7eb;
+        border-radius: 999px;
+        padding: 6px 14px;
+        display: inline-flex;
+
+        ol { gap: 0; }
+
+        li + li::before {
+            content: '›';
+            color: #d1d5db;
+            padding: 0 4px;
+            font-size: 1rem;
+            user-select: none;
+        }
+
+        a {
+            color: #6b7280;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 2px 4px;
+            border-radius: 4px;
+
+            &:hover { color: #111827; }
+        }
+
+        li[aria-current="page"] {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #7c3aed;
+            padding: 2px 4px;
+        }
+    }
+}

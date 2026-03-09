@@ -1,0 +1,140 @@
+/* ================================================
+   FEATURE GRID COMPONENTS
+   ================================================ */
+
+.factory-features {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    width: 100%;
+    box-sizing: border-box;
+
+    h3 { margin: 0 0 8px; }
+    p  { margin: 0; }
+
+    .feat-icon {
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .feat-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 6px;
+    }
+
+    .feat-desc {
+        font-size: 0.825rem;
+        line-height: 1.65;
+        color: #6b7280;
+    }
+}
+
+
+/* ——— F1: 3-column icon grid ——— */
+
+.factory-features.fg1 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #e5e7eb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+
+    .feat-item {
+        background: white;
+        padding: 28px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .feat-icon-wrap {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: #f5f3ff;
+        border: 1px solid #ede9fe;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+
+/* ——— F2: Side icon list (2-col) ——— */
+
+.factory-features.fg2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+
+    .feat-item {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+    }
+
+    .feat-icon-wrap {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: #7c3aed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        .feat-icon { color: white; font-size: 1.1rem; }
+    }
+
+    .feat-content { flex: 1; }
+}
+
+
+/* ——— F3: Alternating rows with large icon ——— */
+
+.factory-features.fg3 {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    .feat-item {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        padding: 28px 0;
+        border-bottom: 1px solid #f3f4f6;
+
+        &:last-child { border-bottom: none; }
+        &:nth-child(even) { flex-direction: row-reverse; }
+    }
+
+    .feat-visual {
+        width: 120px;
+        height: 80px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+        border: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        flex-shrink: 0;
+    }
+
+    .feat-item:nth-child(2) .feat-visual {
+        background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+        border-color: #a7f3d0;
+    }
+
+    .feat-item:nth-child(3) .feat-visual {
+        background: linear-gradient(135deg, #eff6ff, #dbeafe);
+        border-color: #bfdbfe;
+    }
+
+    .feat-content { flex: 1; }
+
+    .feat-title { font-size: 1rem; margin-bottom: 8px; }
+    .feat-desc  { font-size: 0.875rem; }
+}

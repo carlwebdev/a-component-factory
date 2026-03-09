@@ -1,0 +1,184 @@
+/* ================================================
+   PROGRESS BAR COMPONENTS
+   ================================================ */
+
+.factory-progress {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+
+/* ——— PB1: Labeled progress bars ——— */
+
+.pb-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pb-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .pb-label {
+        font-size: 0.825rem;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .pb-value {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #6b7280;
+    }
+}
+
+.pb-track {
+    height: 8px;
+    background: #f3f4f6;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.pb-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #7c3aed;
+    transition: width 0.4s ease;
+
+    &.success { background: #059669; }
+    &.warning { background: #d97706; }
+    &.danger  { background: #dc2626; }
+    &.info    { background: #0891b2; }
+
+    &.striped {
+        background-image: repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 8px,
+            rgba(255,255,255,0.2) 8px,
+            rgba(255,255,255,0.2) 16px
+        );
+        background-color: #7c3aed;
+    }
+}
+
+.pb-track.tall { height: 12px; }
+.pb-track.thin { height: 4px; }
+
+
+/* ——— PB2: Steps / milestones ——— */
+
+.pb-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+}
+
+.pb-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+
+    &:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: 14px;
+        left: 50%;
+        width: 100%;
+        height: 2px;
+        background: #e5e7eb;
+        z-index: 0;
+    }
+
+    &.done:not(:last-child)::after  { background: #7c3aed; }
+    &.active:not(:last-child)::after {
+        background: linear-gradient(to right, #7c3aed 0%, #e5e7eb 100%);
+    }
+}
+
+.pb-step-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    border: 3px solid #f9fafb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #9ca3af;
+    position: relative;
+    z-index: 1;
+    transition: background 0.2s;
+
+    .pb-step.done &   { background: #7c3aed; color: white; }
+    .pb-step.active & { background: #7c3aed; color: white; box-shadow: 0 0 0 4px rgba(124,58,237,0.2); }
+}
+
+.pb-step-label {
+    margin-top: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #9ca3af;
+    text-align: center;
+
+    .pb-step.done &   { color: #7c3aed; }
+    .pb-step.active & { color: #7c3aed; }
+}
+
+
+/* ——— PB3: Indeterminate (animated) ——— */
+
+@keyframes pbIndeterminate {
+    0%   { left: -35%; width: 35%; }
+    60%  { left: 100%; width: 35%; }
+    100% { left: 100%; width: 35%; }
+}
+
+@keyframes pbIndeterminate2 {
+    0%   { left: -200%; width: 200%; }
+    60%  { left: 107%; width: 200%; }
+    100% { left: 107%; width: 200%; }
+}
+
+.pb-indeterminate {
+    position: relative;
+    height: 6px;
+    background: #f3f4f6;
+    border-radius: 999px;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -35%;
+        width: 35%;
+        height: 100%;
+        background: #7c3aed;
+        border-radius: 999px;
+        animation: pbIndeterminate 1.8s ease infinite;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -200%;
+        width: 200%;
+        height: 100%;
+        background: linear-gradient(to right, transparent, rgba(124,58,237,0.4), transparent);
+        border-radius: 999px;
+        animation: pbIndeterminate2 1.8s ease infinite;
+        animation-delay: 0.5s;
+    }
+}

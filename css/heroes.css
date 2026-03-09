@@ -1,0 +1,245 @@
+/* ================================================
+   HERO SECTION COMPONENTS
+   ================================================ */
+
+.factory-hero {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    width: 100%;
+    box-sizing: border-box;
+
+    h1 { margin: 0; }
+    p  { margin: 0; }
+
+    .hero-eyebrow {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #7c3aed;
+        background: #f5f3ff;
+        border: 1px solid #ddd6fe;
+        border-radius: 999px;
+        padding: 4px 12px;
+        margin-bottom: 20px;
+    }
+
+    .hero-cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 12px 24px;
+        background: #7c3aed;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.925rem;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.15s;
+
+        &:hover { background: #6d28d9; }
+    }
+
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 12px 24px;
+        background: white;
+        color: #374151;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 0.925rem;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.15s, border-color 0.15s;
+
+        &:hover { background: #f9fafb; border-color: #d1d5db; }
+    }
+
+    .hero-social-proof {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 28px;
+        font-size: 0.8rem;
+        color: #9ca3af;
+
+        .avatar-stack {
+            display: flex;
+        }
+
+        .avatar-sm {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: white;
+            margin-left: -8px;
+
+            &:first-child { margin-left: 0; }
+            &:nth-child(1) { background: #7c3aed; }
+            &:nth-child(2) { background: #0891b2; }
+            &:nth-child(3) { background: #059669; }
+            &:nth-child(4) { background: #d97706; }
+        }
+
+        strong { color: #374151; }
+    }
+}
+
+
+/* ——— H1: Centered with eyebrow, headline, subtext, and CTA ——— */
+
+.factory-hero.h1 {
+    text-align: center;
+    padding: 64px 32px;
+    background: white;
+
+    h1 {
+        font-size: clamp(1.75rem, 4vw, 2.75rem);
+        font-weight: 800;
+        line-height: 1.15;
+        color: #111827;
+        max-width: 700px;
+        margin: 0 auto 20px;
+        letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: #6b7280;
+        max-width: 540px;
+        margin: 0 auto 32px;
+    }
+
+    .hero-cta {
+        justify-content: center;
+    }
+
+    .hero-social-proof {
+        justify-content: center;
+    }
+}
+
+
+/* ——— H2: Split — copy left, visual right ——— */
+
+.factory-hero.h2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    padding: 56px 40px;
+    background: white;
+
+    .hero-copy {
+        h1 {
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            font-weight: 800;
+            line-height: 1.2;
+            color: #111827;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-sub {
+            font-size: 0.975rem;
+            line-height: 1.75;
+            color: #6b7280;
+            margin-bottom: 28px;
+        }
+    }
+
+    .hero-visual {
+        background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #ddd6fe 100%);
+        border-radius: 16px;
+        aspect-ratio: 4/3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        border: 1px solid #e5e7eb;
+    }
+}
+
+
+/* ——— H3: Dark gradient full-bleed ——— */
+
+.factory-hero.h3 {
+    text-align: center;
+    padding: 72px 32px;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4c1d95 100%);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 60% 0%, rgba(139,92,246,0.35) 0%, transparent 60%);
+        pointer-events: none;
+    }
+
+    .hero-eyebrow {
+        color: #c4b5fd;
+        background: rgba(139,92,246,0.2);
+        border-color: rgba(139,92,246,0.4);
+    }
+
+    h1 {
+        font-size: clamp(1.75rem, 4vw, 2.75rem);
+        font-weight: 800;
+        line-height: 1.15;
+        color: white;
+        max-width: 680px;
+        margin: 0 auto 20px;
+        letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: #a5b4fc;
+        max-width: 520px;
+        margin: 0 auto 32px;
+    }
+
+    .hero-cta {
+        justify-content: center;
+    }
+
+    .btn-secondary {
+        background: rgba(255,255,255,0.1);
+        color: white;
+        border-color: rgba(255,255,255,0.25);
+
+        &:hover { background: rgba(255,255,255,0.18); }
+    }
+
+    .hero-social-proof {
+        justify-content: center;
+        color: #6d7ba5;
+
+        strong { color: #c4b5fd; }
+
+        .avatar-sm { border-color: rgba(255,255,255,0.2); }
+    }
+}

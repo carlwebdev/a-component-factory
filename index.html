@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Component Factory</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Component stylesheets -->
+    <link rel="stylesheet" href="css/headers.css">
+    <link rel="stylesheet" href="css/footers.css">
+    <link rel="stylesheet" href="css/toolbars.css">
+    <link rel="stylesheet" href="css/tabs.css">
+    <link rel="stylesheet" href="css/breadcrumbs.css">
+    <link rel="stylesheet" href="css/pagination.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/testimonials.css">
+    <link rel="stylesheet" href="css/tables.css">
+    <link rel="stylesheet" href="css/accordions.css">
+    <link rel="stylesheet" href="css/modals.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/chips.css">
+    <link rel="stylesheet" href="css/alerts.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <!-- New component stylesheets -->
+    <link rel="stylesheet" href="css/heroes.css">
+    <link rel="stylesheet" href="css/dividers.css">
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="stylesheet" href="css/pricing.css">
+    <link rel="stylesheet" href="css/cta.css">
+    <link rel="stylesheet" href="css/faqs.css">
+    <link rel="stylesheet" href="css/toggles.css">
+    <link rel="stylesheet" href="css/inputgroups.css">
+    <link rel="stylesheet" href="css/progress.css">
+    <link rel="stylesheet" href="css/skeletons.css">
+    <script src="factory.js" defer></script>
+</head>
+<body>
+
+    <aside id="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">&#9881;</span>
+            <div class="brand-text">
+                <strong>Component</strong>
+                <small>Factory</small>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+
+            <div class="nav-group-label">Page Structure</div>
+            <button class="nav-link active" data-section="headers">
+                <span class="nav-icon">&#9645;</span>
+                Headers
+                <span class="nav-badge" data-count="headers"></span>
+            </button>
+            <button class="nav-link" data-section="footers">
+                <span class="nav-icon">&#9644;</span>
+                Footers
+                <span class="nav-badge" data-count="footers"></span>
+            </button>
+            <button class="nav-link" data-section="toolbars">
+                <span class="nav-icon">&#8801;</span>
+                Toolbars
+                <span class="nav-badge" data-count="toolbars"></span>
+            </button>
+            <button class="nav-link" data-section="heroes">
+                <span class="nav-icon">&#9733;</span>
+                Heroes
+                <span class="nav-badge" data-count="heroes"></span>
+            </button>
+            <button class="nav-link" data-section="dividers">
+                <span class="nav-icon">&#8212;</span>
+                Dividers
+                <span class="nav-badge" data-count="dividers"></span>
+            </button>
+
+            <div class="nav-group-label">Navigation</div>
+            <button class="nav-link" data-section="tabs">
+                <span class="nav-icon">&#9633;</span>
+                Tabs
+                <span class="nav-badge" data-count="tabs"></span>
+            </button>
+            <button class="nav-link" data-section="breadcrumbs">
+                <span class="nav-icon">&#8250;</span>
+                Breadcrumbs
+                <span class="nav-badge" data-count="breadcrumbs"></span>
+            </button>
+            <button class="nav-link" data-section="pagination">
+                <span class="nav-icon">&#8943;</span>
+                Pagination
+                <span class="nav-badge" data-count="pagination"></span>
+            </button>
+
+            <div class="nav-group-label">Content</div>
+            <button class="nav-link" data-section="cards">
+                <span class="nav-icon">&#9647;</span>
+                Cards
+                <span class="nav-badge" data-count="cards"></span>
+            </button>
+            <button class="nav-link" data-section="testimonials">
+                <span class="nav-icon">&#10077;</span>
+                Testimonials
+                <span class="nav-badge" data-count="testimonials"></span>
+            </button>
+            <button class="nav-link" data-section="tables">
+                <span class="nav-icon">&#8942;</span>
+                Tables
+                <span class="nav-badge" data-count="tables"></span>
+            </button>
+            <button class="nav-link" data-section="features">
+                <span class="nav-icon">&#9726;</span>
+                Features
+                <span class="nav-badge" data-count="features"></span>
+            </button>
+            <button class="nav-link" data-section="contact">
+                <span class="nav-icon">&#9742;</span>
+                Contact &amp; Maps
+                <span class="nav-badge" data-count="contact"></span>
+            </button>
+
+            <div class="nav-group-label">Disclosure &amp; Overlay</div>
+            <button class="nav-link" data-section="accordions">
+                <span class="nav-icon">&#8597;</span>
+                Accordions
+                <span class="nav-badge" data-count="accordions"></span>
+            </button>
+            <button class="nav-link" data-section="modals">
+                <span class="nav-icon">&#9645;</span>
+                Modals
+                <span class="nav-badge" data-count="modals"></span>
+            </button>
+
+            <div class="nav-group-label">Forms &amp; Input</div>
+            <button class="nav-link" data-section="forms">
+                <span class="nav-icon">&#9998;</span>
+                Forms
+                <span class="nav-badge" data-count="forms"></span>
+            </button>
+            <button class="nav-link" data-section="chips">
+                <span class="nav-icon">&#9711;</span>
+                Chips
+                <span class="nav-badge" data-count="chips"></span>
+            </button>
+            <button class="nav-link" data-section="toggles">
+                <span class="nav-icon">&#9654;</span>
+                Toggles
+                <span class="nav-badge" data-count="toggles"></span>
+            </button>
+            <button class="nav-link" data-section="inputgroups">
+                <span class="nav-icon">&#9783;</span>
+                Input Groups
+                <span class="nav-badge" data-count="inputgroups"></span>
+            </button>
+
+            <div class="nav-group-label">Feedback</div>
+            <button class="nav-link" data-section="alerts">
+                <span class="nav-icon">&#9888;</span>
+                Alerts
+                <span class="nav-badge" data-count="alerts"></span>
+            </button>
+            <button class="nav-link" data-section="progress">
+                <span class="nav-icon">&#9646;</span>
+                Progress Bars
+                <span class="nav-badge" data-count="progress"></span>
+            </button>
+            <button class="nav-link" data-section="skeletons">
+                <span class="nav-icon">&#9618;</span>
+                Skeletons
+                <span class="nav-badge" data-count="skeletons"></span>
+            </button>
+
+            <div class="nav-group-label">Marketing</div>
+            <button class="nav-link" data-section="cta">
+                <span class="nav-icon">&#128161;</span>
+                CTA Sections
+                <span class="nav-badge" data-count="cta"></span>
+            </button>
+            <button class="nav-link" data-section="faqs">
+                <span class="nav-icon">&#63;</span>
+                FAQs
+                <span class="nav-badge" data-count="faqs"></span>
+            </button>
+            <button class="nav-link" data-section="pricing">
+                <span class="nav-icon">&#36;</span>
+                Pricing
+                <span class="nav-badge" data-count="pricing"></span>
+            </button>
+
+        </nav>
+    </aside>
+
+    <div id="app">
+
+        <!-- PAGE STRUCTURE -->
+        <section id="section-headers" class="component-section active">
+            <div class="section-intro">
+                <h1>Headers</h1>
+                <p>Navigation header layouts for websites and web apps.</p>
+            </div>
+            <div class="component-list" id="list-headers"></div>
+        </section>
+
+        <section id="section-footers" class="component-section">
+            <div class="section-intro">
+                <h1>Footers</h1>
+                <p>Footer layouts for websites and web apps.</p>
+            </div>
+            <div class="component-list" id="list-footers"></div>
+        </section>
+
+        <section id="section-toolbars" class="component-section">
+            <div class="section-intro">
+                <h1>Toolbars</h1>
+                <p>Action toolbars, button groups, and app bars.</p>
+            </div>
+            <div class="component-list" id="list-toolbars"></div>
+        </section>
+
+        <section id="section-heroes" class="component-section">
+            <div class="section-intro">
+                <h1>Heroes</h1>
+                <p>Full-width hero sections for landing pages and marketing sites.</p>
+            </div>
+            <div class="component-list" id="list-heroes"></div>
+        </section>
+
+        <section id="section-dividers" class="component-section">
+            <div class="section-intro">
+                <h1>Dividers</h1>
+                <p>Section separators: text+line, ornamental, and SVG wave.</p>
+            </div>
+            <div class="component-list" id="list-dividers"></div>
+        </section>
+
+        <!-- NAVIGATION -->
+        <section id="section-tabs" class="component-section">
+            <div class="section-intro">
+                <h1>Tabs</h1>
+                <p>Tab navigation patterns for content organization.</p>
+            </div>
+            <div class="component-list" id="list-tabs"></div>
+        </section>
+
+        <section id="section-breadcrumbs" class="component-section">
+            <div class="section-intro">
+                <h1>Breadcrumbs</h1>
+                <p>Hierarchical location indicators using semantic <code>&lt;ol&gt;</code> markup.</p>
+            </div>
+            <div class="component-list" id="list-breadcrumbs"></div>
+        </section>
+
+        <section id="section-pagination" class="component-section">
+            <div class="section-intro">
+                <h1>Pagination</h1>
+                <p>Page navigation controls for lists, search results, and data tables.</p>
+            </div>
+            <div class="component-list" id="list-pagination"></div>
+        </section>
+
+        <!-- CONTENT -->
+        <section id="section-cards" class="component-section">
+            <div class="section-intro">
+                <h1>Cards</h1>
+                <p>Blog post cards, product cards, profile cards, and stat/metric cards.</p>
+            </div>
+            <div class="component-list" id="list-cards"></div>
+        </section>
+
+        <section id="section-testimonials" class="component-section">
+            <div class="section-intro">
+                <h1>Testimonials</h1>
+                <p>Customer quotes and social proof layouts for landing pages.</p>
+            </div>
+            <div class="component-list" id="list-testimonials"></div>
+        </section>
+
+        <section id="section-tables" class="component-section">
+            <div class="section-intro">
+                <h1>Tables</h1>
+                <p>Data tables with sorting, striping, status chips, and row actions.</p>
+            </div>
+            <div class="component-list" id="list-tables"></div>
+        </section>
+
+        <section id="section-features" class="component-section">
+            <div class="section-intro">
+                <h1>Feature Grids</h1>
+                <p>Feature highlight layouts: 3-column icon grid, side-icon list, and alternating rows.</p>
+            </div>
+            <div class="component-list" id="list-features"></div>
+        </section>
+
+        <section id="section-contact" class="component-section">
+            <div class="section-intro">
+                <h1>Contact &amp; Maps</h1>
+                <p>Contact detail cards, social links, and embedded map layouts using OpenStreetMap (no API key required).</p>
+            </div>
+            <div class="component-list" id="list-contact"></div>
+        </section>
+
+        <!-- DISCLOSURE & OVERLAY -->
+        <section id="section-accordions" class="component-section">
+            <div class="section-intro">
+                <h1>Accordions</h1>
+                <p>Collapsible content panels using native <code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code> — no JS required. Exclusive mode uses the <code>name</code> attribute.</p>
+            </div>
+            <div class="component-list" id="list-accordions"></div>
+        </section>
+
+        <section id="section-modals" class="component-section">
+            <div class="section-intro">
+                <h1>Modals</h1>
+                <p>Dialog overlays using the native <code>&lt;dialog&gt;</code> element. Open with <code>.showModal()</code>, close with <code>.close()</code>. Backdrop click also closes.</p>
+            </div>
+            <div class="component-list" id="list-modals"></div>
+        </section>
+
+        <!-- FORMS & INPUT -->
+        <section id="section-forms" class="component-section">
+            <div class="section-intro">
+                <h1>Forms</h1>
+                <p>Common form patterns: login, search, contact, and newsletter signup.</p>
+            </div>
+            <div class="component-list" id="list-forms"></div>
+        </section>
+
+        <section id="section-chips" class="component-section">
+            <div class="section-intro">
+                <h1>Chips</h1>
+                <p>Chips, tags, badges, and status indicators.</p>
+            </div>
+            <div class="component-list" id="list-chips"></div>
+        </section>
+
+        <section id="section-toggles" class="component-section">
+            <div class="section-intro">
+                <h1>Toggles</h1>
+                <p>CSS-only toggle switches using hidden checkboxes. Three styles: pill, icon, and labeled.</p>
+            </div>
+            <div class="component-list" id="list-toggles"></div>
+        </section>
+
+        <section id="section-inputgroups" class="component-section">
+            <div class="section-intro">
+                <h1>Input Groups</h1>
+                <p>Input fields with prefix/suffix addons, icon inserts, and floating labels.</p>
+            </div>
+            <div class="component-list" id="list-inputgroups"></div>
+        </section>
+
+        <!-- FEEDBACK -->
+        <section id="section-alerts" class="component-section">
+            <div class="section-intro">
+                <h1>Alerts</h1>
+                <p>Inline feedback messages for success, warning, error, and info states. Includes dismissible and rich variants.</p>
+            </div>
+            <div class="component-list" id="list-alerts"></div>
+        </section>
+
+        <section id="section-progress" class="component-section">
+            <div class="section-intro">
+                <h1>Progress Bars</h1>
+                <p>Labeled bars, step indicators, and an indeterminate animated variant.</p>
+            </div>
+            <div class="component-list" id="list-progress"></div>
+        </section>
+
+        <section id="section-skeletons" class="component-section">
+            <div class="section-intro">
+                <h1>Skeletons</h1>
+                <p>Shimmer loading placeholders for text, cards, and tables.</p>
+            </div>
+            <div class="component-list" id="list-skeletons"></div>
+        </section>
+
+        <!-- MARKETING -->
+        <section id="section-cta" class="component-section">
+            <div class="section-intro">
+                <h1>CTA Sections</h1>
+                <p>Call-to-action layouts: centered light, horizontal banner, and dark gradient.</p>
+            </div>
+            <div class="component-list" id="list-cta"></div>
+        </section>
+
+        <section id="section-faqs" class="component-section">
+            <div class="section-intro">
+                <h1>FAQs</h1>
+                <p>Frequently asked question layouts using <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> and grid patterns.</p>
+            </div>
+            <div class="component-list" id="list-faqs"></div>
+        </section>
+
+        <section id="section-pricing" class="component-section">
+            <div class="section-intro">
+                <h1>Pricing</h1>
+                <p>Pricing tables with free, pro, and enterprise tiers. Featured card with highlight treatment.</p>
+            </div>
+            <div class="component-list" id="list-pricing"></div>
+        </section>
+
+    </div>
+
+</body>
+</html>

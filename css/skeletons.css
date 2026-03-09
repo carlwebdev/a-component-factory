@@ -1,0 +1,150 @@
+/* ================================================
+   SKELETON LOADING COMPONENTS
+   ================================================ */
+
+@keyframes shimmer {
+    0%   { background-position: -600px 0; }
+    100% { background-position: 600px 0; }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #f3f4f6 25%, #e9eaec 50%, #f3f4f6 75%);
+    background-size: 600px 100%;
+    animation: shimmer 1.6s infinite linear;
+    border-radius: 4px;
+}
+
+.factory-skeletons {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+
+/* ——— SK1: Text / paragraph skeleton ——— */
+
+.sk-text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sk-line {
+    height: 14px;
+    border-radius: 4px;
+
+    &.w-100 { width: 100%; }
+    &.w-80  { width: 80%; }
+    &.w-60  { width: 60%; }
+    &.w-40  { width: 40%; }
+
+    &.title { height: 20px; margin-bottom: 4px; }
+}
+
+.sk-avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sk-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.sk-avatar-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+
+/* ——— SK2: Card skeleton ——— */
+
+.sk-card {
+    background: white;
+    border: 1px solid #f3f4f6;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.sk-card-img {
+    width: 100%;
+    height: 160px;
+    border-radius: 0;
+}
+
+.sk-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sk-cards-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+
+/* ——— SK3: Table skeleton ——— */
+
+.sk-table {
+    border: 1px solid #f3f4f6;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+}
+
+.sk-table-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 0;
+    padding: 12px 16px;
+    background: #fafafa;
+    border-bottom: 1px solid #f3f4f6;
+
+    .sk-line { height: 10px; margin-right: 16px; }
+}
+
+.sk-table-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 0;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f9fafb;
+    align-items: center;
+
+    &:last-child { border-bottom: none; }
+}
+
+.sk-user-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sk-avatar-sm {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.sk-cell-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sk-pill {
+    height: 20px;
+    width: 64px;
+    border-radius: 999px;
+}

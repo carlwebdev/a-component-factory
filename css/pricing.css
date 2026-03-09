@@ -1,0 +1,167 @@
+/* ================================================
+   PRICING TABLE COMPONENTS
+   ================================================ */
+
+.factory-pricing {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    width: 100%;
+    box-sizing: border-box;
+
+    p  { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+}
+
+
+/* ——— PR1: 3-tier cards with featured center ——— */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: start;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.factory-pricing.pr1 {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+
+    &.featured {
+        background: #7c3aed;
+        border-color: #7c3aed;
+        color: white;
+        transform: scale(1.03);
+        box-shadow: 0 8px 32px rgba(124,58,237,0.35);
+
+        .pricing-badge {
+            display: block;
+        }
+
+        .pricing-price { color: white; }
+        .pricing-period { color: rgba(255,255,255,0.7); }
+        .pricing-name { color: white; }
+        .pricing-desc { color: rgba(255,255,255,0.7); }
+        .pricing-divider { border-color: rgba(255,255,255,0.2); }
+
+        .pricing-feature { color: rgba(255,255,255,0.85); }
+        .feat-check { color: #a5f3fc; }
+
+        .pricing-btn {
+            background: white;
+            color: #7c3aed;
+            border-color: white;
+
+            &:hover { background: #f5f3ff; }
+        }
+    }
+
+    .pricing-badge {
+        display: none;
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #fbbf24;
+        color: #78350f;
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 4px 12px;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+    .pricing-name {
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #6b7280;
+    }
+
+    .pricing-price {
+        font-size: 2.25rem;
+        font-weight: 800;
+        color: #111827;
+        line-height: 1;
+        letter-spacing: -0.03em;
+    }
+
+    .pricing-period {
+        font-size: 0.8rem;
+        color: #9ca3af;
+        margin-top: 4px;
+    }
+
+    .pricing-desc {
+        font-size: 0.825rem;
+        color: #6b7280;
+        line-height: 1.6;
+    }
+
+    .pricing-divider {
+        border: none;
+        border-top: 1px solid #f3f4f6;
+        margin: 0;
+    }
+
+    .pricing-features {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+    }
+
+    .pricing-feature {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.825rem;
+        color: #374151;
+    }
+
+    .feat-check {
+        font-size: 0.75rem;
+        color: #059669;
+        flex-shrink: 0;
+    }
+
+    .feat-x {
+        font-size: 0.75rem;
+        color: #d1d5db;
+        flex-shrink: 0;
+    }
+
+    .pricing-btn {
+        display: block;
+        width: 100%;
+        padding: 11px 0;
+        background: #7c3aed;
+        color: white;
+        border: 1px solid #7c3aed;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        font-family: inherit;
+        text-align: center;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.15s;
+
+        &:hover { background: #6d28d9; border-color: #6d28d9; }
+
+        &.outline {
+            background: transparent;
+            color: #7c3aed;
+
+            &:hover { background: #f5f3ff; }
+        }
+    }
+}

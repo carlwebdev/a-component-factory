@@ -1,0 +1,175 @@
+/* ================================================
+   PAGINATION COMPONENTS
+   ================================================ */
+
+.factory-pagination {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+
+    /* ——— P1: Numbered with prev / next ——— */
+
+    &.p1 {
+        gap: 4px;
+
+        .page-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 36px;
+            padding: 0 6px;
+            border: 1px solid #e5e7eb;
+            border-radius: 7px;
+            background: white;
+            color: #374151;
+            font-size: 0.875rem;
+            font-weight: 500;
+            font-family: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.12s;
+            user-select: none;
+
+            &:hover:not(.active):not(.disabled) {
+                background: #f3f4f6;
+                border-color: #d1d5db;
+            }
+
+            &.active {
+                background: #7c3aed;
+                border-color: #7c3aed;
+                color: white;
+                font-weight: 600;
+            }
+
+            &.disabled {
+                opacity: 0.35;
+                cursor: default;
+                pointer-events: none;
+            }
+
+            &.prev, &.next {
+                font-size: 1rem;
+                color: #6b7280;
+            }
+        }
+
+        .page-ellipsis {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            color: #9ca3af;
+            font-size: 0.875rem;
+            user-select: none;
+        }
+    }
+
+
+    /* ——— P2: Simple prev / next with info ——— */
+
+    &.p2 {
+        gap: 0;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 480px;
+
+        .page-prev,
+        .page-next {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            color: #374151;
+            font-size: 0.875rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.12s;
+            user-select: none;
+
+            &:hover {
+                background: #f3f4f6;
+                border-color: #d1d5db;
+            }
+
+            .arrow { font-size: 1rem; }
+        }
+
+        .page-info {
+            font-size: 0.875rem;
+            color: #6b7280;
+            align-self: center;
+
+            strong { color: #111827; }
+        }
+    }
+
+
+    /* ——— P3: Compact with ellipsis, accent style ——— */
+
+    &.p3 {
+        gap: 3px;
+
+        .page-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 32px;
+            height: 32px;
+            padding: 0 6px;
+            border-radius: 6px;
+            background: transparent;
+            border: none;
+            color: #6b7280;
+            font-size: 0.8rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.12s;
+            user-select: none;
+
+            &:hover:not(.active):not(.disabled) {
+                background: #f3f4f6;
+                color: #111827;
+            }
+
+            &.active {
+                background: #7c3aed;
+                color: white;
+                font-weight: 700;
+            }
+
+            &.disabled {
+                opacity: 0.3;
+                cursor: default;
+                pointer-events: none;
+            }
+
+            &.prev, &.next {
+                color: #374151;
+                font-size: 1rem;
+            }
+        }
+
+        .page-ellipsis {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 0.8rem;
+            user-select: none;
+        }
+    }
+}

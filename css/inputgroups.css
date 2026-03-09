@@ -1,0 +1,207 @@
+/* ================================================
+   INPUT GROUP COMPONENTS
+   ================================================ */
+
+.factory-inputgroups {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 480px;
+}
+
+/* ——— Base field label ——— */
+
+.ig-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .ig-hint {
+        font-size: 0.75rem;
+        color: #9ca3af;
+        margin-top: 2px;
+    }
+
+    .ig-error {
+        font-size: 0.75rem;
+        color: #dc2626;
+        margin-top: 2px;
+    }
+}
+
+/* ——— IG1: Prefix addon (text) ——— */
+
+.ig-group {
+    display: flex;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.15s;
+
+    &:focus-within {
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+    }
+
+    &.error {
+        border-color: #dc2626;
+
+        &:focus-within { box-shadow: 0 0 0 3px rgba(220,38,38,0.12); }
+    }
+
+    .ig-addon {
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        background: #f9fafb;
+        border-right: 1px solid #e5e7eb;
+        color: #6b7280;
+        font-size: 0.875rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .ig-addon-right {
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        background: #f9fafb;
+        border-left: 1px solid #e5e7eb;
+        color: #6b7280;
+        font-size: 0.875rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .ig-addon-btn {
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        background: #7c3aed;
+        color: white;
+        font-size: 0.875rem;
+        font-weight: 600;
+        font-family: inherit;
+        border: none;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.15s;
+        white-space: nowrap;
+
+        &:hover { background: #6d28d9; }
+    }
+
+    input, select {
+        flex: 1;
+        padding: 10px 12px;
+        border: none;
+        outline: none;
+        font-size: 0.875rem;
+        font-family: inherit;
+        color: #111827;
+        background: white;
+        min-width: 0;
+
+        &::placeholder { color: #9ca3af; }
+    }
+
+    select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 32px;
+        cursor: pointer;
+    }
+}
+
+/* ——— IG2: Icon inside input ——— */
+
+.ig-icon-wrap {
+    position: relative;
+
+    .ig-icon {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        font-size: 0.9rem;
+        pointer-events: none;
+
+        &.left  { left: 12px; }
+        &.right { right: 12px; }
+    }
+
+    input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-family: inherit;
+        color: #111827;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+
+        &::placeholder { color: #9ca3af; }
+        &:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+        }
+
+        &.has-icon-left  { padding-left: 36px; }
+        &.has-icon-right { padding-right: 36px; }
+    }
+}
+
+/* ——— IG3: Floating label ——— */
+
+.ig-float {
+    position: relative;
+    margin-top: 8px;
+
+    input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 18px 12px 6px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-family: inherit;
+        color: #111827;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+        background: white;
+
+        &:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+        }
+
+        &:focus ~ label,
+        &:not(:placeholder-shown) ~ label {
+            top: 6px;
+            font-size: 0.7rem;
+            color: #7c3aed;
+        }
+    }
+
+    label {
+        position: absolute;
+        top: 50%;
+        left: 12px;
+        transform: translateY(-50%);
+        font-size: 0.875rem;
+        color: #9ca3af;
+        pointer-events: none;
+        transition: top 0.15s, font-size 0.15s, color 0.15s;
+    }
+}
